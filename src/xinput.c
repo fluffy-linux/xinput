@@ -388,6 +388,7 @@ main(int argc, char * argv[])
     entry	*driver = drivers;
     char        *func;
     int event, error;
+    int xwl_op, xwl_ev, xwl_err;
 
     if (argc > 1) {
 	func = argv[1];
@@ -422,7 +423,7 @@ main(int argc, char * argv[])
 	goto out;
     }
 
-    if (is_xwayland(display))
+    if (XQueryExtension(display, "XWAYLAND", &xwl_op, &xwl_ev, &xwl_err) || is_xwayland(display))
         fprintf(stderr, "WARNING: running xinput against an Xwayland server. See the xinput man page for details.\n");
 
     while(driver->func_name) {
