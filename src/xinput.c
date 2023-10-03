@@ -134,7 +134,7 @@ static entry drivers[] =
       delete_prop
     },
     { "set-prop",
-      "<device> [--type=atom|float|int] [--format=8|16|32] <property> <val> [<val> ...]",
+      "<device> [--type=atom|float|int] [--format=8|16|32] [--mode=replace|append|prepend] <property> <val> [<val> ...]",
       set_prop
     },
     {
