@@ -274,17 +274,17 @@ find_device_info(Display	*display,
 }
 
 #if HAVE_XI2
-Bool is_pointer(int use)
+static Bool is_pointer(int use)
 {
     return use == XIMasterPointer || use == XISlavePointer;
 }
 
-Bool is_keyboard(int use)
+static Bool is_keyboard(int use)
 {
     return use == XIMasterKeyboard || use == XISlaveKeyboard;
 }
 
-Bool device_matches(XIDeviceInfo *info, char *name)
+static Bool device_matches(XIDeviceInfo *info, char *name)
 {
     if (strcmp(info->name, name) == 0) {
         return True;

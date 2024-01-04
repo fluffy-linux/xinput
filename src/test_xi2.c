@@ -250,7 +250,8 @@ static void print_propertyevent(Display *display, XIPropertyEvent* event)
 
     XFree(name);
 }
-void
+
+static void
 test_sync_grab(Display *display, Window win)
 {
     int loop = 3;
