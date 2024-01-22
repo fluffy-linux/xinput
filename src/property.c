@@ -43,7 +43,7 @@ static Atom parse_atom(Display *dpy, char *name) {
     }
 
     if (is_atom)
-        return atoi(name);
+        return strtol(name, NULL, 0);
     else
         return XInternAtom(dpy, name, False);
 }
@@ -681,13 +681,13 @@ do_set_prop_xi2(Display *dpy, Atom type, int format, unsigned int mode, int argc
             switch (format)
             {
                 case 8:
-                    data.c[i] = atoi(argv[2 + i]);
+                    data.c[i] = strtol(argv[2 + i], NULL, 0);
                     break;
                 case 16:
-                    data.s[i] = atoi(argv[2 + i]);
+                    data.s[i] = strtol(argv[2 + i], NULL, 0);
                     break;
                 case 32:
-                    data.l[i] = atoi(argv[2 + i]);
+                    data.l[i] = strtol(argv[2 + i], NULL, 0);
                     break;
                 default:
                     fprintf(stderr, "unexpected size for property %s", name);
