@@ -45,7 +45,7 @@ Change the mode of \fIdevice\fP.
 .TP 8
 .B set-ptr-feedback \fIdevice\fP \fIthreshold\fP \fInum\fP \fIdenom\fP
 Change the pointer acceleration (or feedback) parameters of \fIdevice\fP.
-The xset(__appmansuffix__) man page has more details. For X.Org Server 1.7
+The xset(1) man page has more details. For X.Org Server 1.7
 and above, there are additional device properties pertaining to pointer
 acceleration. These do not replace, but complement the pointer feedback
 setting.
@@ -144,7 +144,7 @@ Set the ClientPointer for the client owning \fIwindow\fP to \fImaster\fP.
 .B map-to-output \fIdevice\fP \fIcrtc\fP
 Restricts the movements of the absolute \fIdevice\fP to the RandR
 \fIcrtc\fP. The output name must match a currently connected output (see
-\fIxrandr(__appmansuffix__)\fP). If the NVIDIA binary driver is
+\fIxrandr(1)\fP). If the NVIDIA binary driver is
 detected or RandR 1.2 or later is not available, a Xinerama output may be
 specified as "HEAD-N", with N being the Xinerama screen number. This option
 has no effect on relative devices.
@@ -197,7 +197,7 @@ bug in a shell script and xinput will print a warning. Use the Wayland
 Compositor's native device configuration methods instead.
 
 .SH "SEE ALSO"
-X(__miscmansuffix__), xset(__appmansuffix__), xrandr(__appmansuffix__)
+X(7), xset(1), xrandr(1)
 .SH COPYRIGHT
 Copyright 1996,1997, Frederic Lepied.
 .PP

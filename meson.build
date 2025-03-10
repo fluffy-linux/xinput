@@ -87,10 +87,6 @@ custom_target(
   command: [
     prog_sed,
     '-e', 's/__xorgversion__/"@0@" "X Version 11"/'.format(package_string),
-    '-e', 's/__appmansuffix__/1/g',
-    '-e', 's/__libmansuffix__/3/g',
-    '-e', 's/__filemansuffix__/5/g',
-    '-e', 's/__miscmansuffix__/7/g',
     '@INPUT@',
   ],
   capture: true,
