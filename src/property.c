@@ -426,7 +426,6 @@ do_set_prop_xi1(Display *dpy, Atom type, int format, unsigned int mode, int argc
     return EXIT_SUCCESS;
 }
 
-#if HAVE_XI2
 static void
 print_property_xi2(Display *dpy, int deviceid, Atom property, Bool use_hex)
 {
@@ -733,38 +732,32 @@ out:
     free(data.c);
     return rc;
 }
-#endif
 
 int list_props(Display *display, int argc, char *argv[], char *name,
                char *desc)
 {
-#if HAVE_XI2
     if (xinput_version(display) == XI_2_Major)
         return list_props_xi2(display, argc, argv, name, desc);
-#endif
-    return list_props_xi1(display, argc, argv, name, desc);
-
+    else
+        return list_props_xi1(display, argc, argv, name, desc);
 }
 
 int delete_prop(Display *display, int argc, char *argv[], char *name,
                 char *desc)
 {
-#if HAVE_XI2
     if (xinput_version(display) == XI_2_Major)
         return delete_prop_xi2(display, argc, argv, name, desc);
-#endif
-    return delete_prop_xi1(display, argc, argv, name, desc);
-
+    else
+        return delete_prop_xi1(display, argc, argv, name, desc);
 }
 
 static int
 do_set_prop(Display *display, Atom type, int format, unsigned int mode, int argc, char *argv[], char *name, char *desc)
 {
-#if HAVE_XI2
     if (xinput_version(display) == XI_2_Major)
         return do_set_prop_xi2(display, type, format, mode, argc, argv, name, desc);
-#endif
-    return do_set_prop_xi1(display, type, format, mode, argc, argv, name, desc);
+    else
+        return do_set_prop_xi1(display, type, format, mode, argc, argv, name, desc);
 }
 
 int

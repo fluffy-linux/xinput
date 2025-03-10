@@ -54,14 +54,13 @@ static void print_deviceevent(XIDeviceEvent* event)
         case XI_KeyRelease:
             printf("    flags: %s\n", (event->flags & XIKeyRepeat) ?  "repeat" : "");
             break;
-#if HAVE_XI21
+
         case XI_ButtonPress:
         case XI_ButtonRelease:
         case XI_Motion:
             printf("    flags: %s\n", (event->flags & XIPointerEmulated) ?  "emulated" : "");
             break;
-#endif
-#if HAVE_XI22
+
         case XI_TouchBegin:
         case XI_TouchUpdate:
         case XI_TouchEnd:
@@ -69,7 +68,6 @@ static void print_deviceevent(XIDeviceEvent* event)
                    (event->flags & XITouchPendingEnd) ?  " pending_end" : "",
                    (event->flags & XITouchEmulatingPointer) ?  " emulating" : "");
             break;
-#endif
     }
 
     printf("    root: %.2f/%.2f\n", event->root_x, event->root_y);
@@ -162,7 +160,7 @@ static void print_rawevent(XIRawEvent *event)
     printf("    device: %d (%d)\n", event->deviceid, event->sourceid);
     printf("    time:   %ld\n", event->time);
     printf("    detail: %d\n", event->detail);
-#if HAVE_XI21
+
     switch(event->evtype) {
         case XI_RawButtonPress:
         case XI_RawButtonRelease:
@@ -170,7 +168,6 @@ static void print_rawevent(XIRawEvent *event)
             printf("    flags: %s\n", (event->flags & XIPointerEmulated) ?  "emulated" : "");
             break;
     }
-#endif
 
     printf("    valuators:\n");
     val = event->valuators.values;
@@ -387,11 +384,9 @@ test_xi2(Display	*display,
     XISetMask(m->mask, XI_Leave);
     XISetMask(m->mask, XI_FocusIn);
     XISetMask(m->mask, XI_FocusOut);
-#if HAVE_XI22
     XISetMask(m->mask, XI_TouchBegin);
     XISetMask(m->mask, XI_TouchUpdate);
     XISetMask(m->mask, XI_TouchEnd);
-#endif
     if (m->deviceid == XIAllDevices)
         XISetMask(m->mask, XI_HierarchyChanged);
     XISetMask(m->mask, XI_PropertyEvent);
@@ -405,11 +400,9 @@ test_xi2(Display	*display,
     XISetMask(m->mask, XI_RawButtonPress);
     XISetMask(m->mask, XI_RawButtonRelease);
     XISetMask(m->mask, XI_RawMotion);
-#if HAVE_XI22
     XISetMask(m->mask, XI_RawTouchBegin);
     XISetMask(m->mask, XI_RawTouchUpdate);
     XISetMask(m->mask, XI_RawTouchEnd);
-#endif
 
     XISelectEvents(display, win, &mask[0], use_root ? 2 : 1);
     if (!use_root) {

@@ -25,21 +25,20 @@ bin_PROGRAMS = xinput
 AM_CFLAGS = $(CWARNFLAGS) $(XINPUT_CFLAGS)
 xinput_LDADD = $(XINPUT_LIBS)
 
-
-if HAVE_XI2
-xinput2_files = hierarchy.c setcp.c test_xi2.c transform.c
-endif
-
 xinput_SOURCES = \
     buttonmap.c \
     feedback.c \
+    hierarchy.c \
     list.c \
+    setcp.c \
     setint.c \
     setmode.c \
     setptr.c \
     state.c \
     property.c \
     test.c \
+    test_xi2.c \
+    transform.c \
     xinput.c \
     xinput.h \
     $(xinput2_files)

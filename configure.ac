@@ -37,21 +37,7 @@ XORG_MACROS_VERSION(1.8)
 XORG_DEFAULT_OPTIONS
 
 # Obtain compiler/linker options for dependencies
-PKG_CHECK_MODULES(XINPUT, x11 [xi >= 1.2] [inputproto >= 1.5] xrandr xinerama)
-
-# XI2 support
-PKG_CHECK_MODULES(XI2, [xi >= 1.2.99.2] [inputproto >= 1.9.99.15],
-                  HAVE_XI2="yes"; AC_DEFINE(HAVE_XI2, 1, [XI2 available]),
-                  HAVE_XI2="no");
-AM_CONDITIONAL(HAVE_XI2, [ test "$HAVE_XI2" = "yes" ])
-AC_SUBST(HAVE_XI2)
-
-# XI2.1 support
-PKG_CHECK_MODULES(XI21, [xi >= 1.4.99.1] [inputproto >= 2.0.99.1],
-                  AC_DEFINE(HAVE_XI21, 1, [XI2.1 available]));
-# XI2.2 support
-PKG_CHECK_MODULES(XI22, [xi >= 1.5.99.1] [inputproto >= 2.1.99.1],
-                  AC_DEFINE(HAVE_XI22, 1, [XI2.2 available]));
+PKG_CHECK_MODULES(XINPUT, x11 [xi >= 1.6] [inputproto >= 2.2] xrandr xinerama)
 
 AC_CONFIG_FILES([Makefile
            src/Makefile

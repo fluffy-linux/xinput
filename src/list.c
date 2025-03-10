@@ -138,7 +138,6 @@ static int list_xi1(Display     *display,
     return EXIT_SUCCESS;
 }
 
-#if HAVE_XI2
 /* also used from test_xi2.c */
 void
 print_classes_xi2(Display* display, XIAnyClassInfo **classes,
@@ -204,7 +203,6 @@ print_classes_xi2(Display* display, XIAnyClassInfo **classes,
                     XFree(name);
                 }
                 break;
-#if HAVE_XI21
             case XIScrollClass:
                 {
                     XIScrollClassInfo *s = (XIScrollClassInfo*)classes[i];
@@ -227,8 +225,6 @@ print_classes_xi2(Display* display, XIAnyClassInfo **classes,
                     printf("\n");
                 }
                 break;
-#endif
-#if HAVE_XI22
             case XITouchClass:
                 {
                     XITouchClassInfo *t = (XITouchClassInfo*)classes[i];
@@ -238,7 +234,6 @@ print_classes_xi2(Display* display, XIAnyClassInfo **classes,
                            (t->mode == XIDirectTouch) ? "direct" : "dependent");
                     printf("\t\tMax number of touches: %d\n", t->num_touches);
                 }
-#endif
         }
     }
 
@@ -341,7 +336,6 @@ list_xi2(Display *display,
     XIFreeDeviceInfo(info);
     return EXIT_SUCCESS;
 }
-#endif
 
 int
 list(Display	*display,
@@ -371,7 +365,6 @@ list(Display	*display,
     {
         if (format == FORMAT_NONE)
             format = FORMAT_LONG;
-#if HAVE_XI2
         if (xinput_version(display) == XI_2_Major)
         {
             XIDeviceInfo *info = xi2_find_device_info(display, argv[arg_dev]);
@@ -384,7 +377,6 @@ list(Display	*display,
                 return EXIT_SUCCESS;
             }
         } else
-#endif
         {
             XDeviceInfo *info = find_device_info(display, argv[arg_dev], False);
 
@@ -399,11 +391,10 @@ list(Display	*display,
     } else {
         if (format == FORMAT_NONE)
             format = FORMAT_SHORT;
-#if HAVE_XI2
         if (xinput_version(display) == XI_2_Major)
             return list_xi2(display, format);
-#endif
-        return list_xi1(display, format);
+        else
+            return list_xi1(display, format);
     }
 }
 

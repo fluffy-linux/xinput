@@ -79,7 +79,6 @@ static entry drivers[] =
      "[-proximity] <device name>",
      test
     },
-#if HAVE_XI2
     { "create-master",
       "<id> [<sendCore (dflt:1)>] [<enable (dflt:1)>]",
       create_master
@@ -108,7 +107,6 @@ static entry drivers[] =
       "<device> <output name>|all",
       map_to_output,
     },
-#endif
     { "list-props",
       "<device> [<device> ...]",
       list_props
@@ -198,19 +196,12 @@ xinput_version(Display	*display)
 	XFree(version);
     }
 
-#if HAVE_XI2
     /* Announce our supported version so the server treats us correctly. */
     if (vers >= XI_2_Major)
     {
         const char *forced_version;
         int maj = 2,
-            min = 0;
-
-#if HAVE_XI22
-        min = 2;
-#elif HAVE_XI21
-        min = 1;
-#endif
+            min = 2;
 
         forced_version = getenv("XINPUT_XI2_VERSION");
         if (forced_version) {
@@ -224,7 +215,6 @@ xinput_version(Display	*display)
 
         XIQueryVersion(display, &maj, &min);
     }
-#endif
 
     return vers;
 }
@@ -273,7 +263,6 @@ find_device_info(Display	*display,
     return found;
 }
 
-#if HAVE_XI2
 static Bool is_pointer(int use)
 {
     return use == XIMasterPointer || use == XISlavePointer;
@@ -345,7 +334,6 @@ xi2_find_device_info(Display *display, char *name)
 
     return found;
 }
-#endif
 
 static void
 usage(void)

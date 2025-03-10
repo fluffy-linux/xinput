@@ -27,9 +27,7 @@
 
 #include <X11/Xlib.h>
 #include <X11/extensions/XInput.h>
-#if HAVE_XI2
 #include <X11/extensions/XInput2.h>
-#endif
 #include <X11/Xutil.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -43,10 +41,8 @@
 
 extern int xi_opcode; /* xinput extension op code */
 XDeviceInfo* find_device_info( Display *display, char *name, Bool only_extended);
-#if HAVE_XI2
 XIDeviceInfo* xi2_find_device_info(Display *display, char *name);
 int xinput_version(Display* display);
-#endif
 
 int get_feedbacks( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
 int set_ptr_feedback( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);

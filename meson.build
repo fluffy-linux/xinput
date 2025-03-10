@@ -42,26 +42,11 @@ endif
 
 # Obtain compiler/linker options for dependencies
 dep_libx11      = dependency('x11', required: true)
-dep_libxi       = dependency('xi', required: true, version: '>= 1.2')
-dep_inputproto  = dependency('inputproto', required: true, version: '>= 1.5')
+dep_libxi       = dependency('xi', required: true, version: '>= 1.6')
+dep_inputproto  = dependency('inputproto', required: true, version: '>= 2.2')
 dep_libxrandr   = dependency('xrandr', required: true)
 dep_libxinerama = dependency('xinerama', required: true)
 deps = [dep_libx11, dep_libxi, dep_inputproto, dep_libxrandr, dep_libxinerama]
-
-# XI2 support
-have_xi2 = dep_libxi.version().version_compare('>= 1.2.99.2') and \
-           dep_inputproto.version().version_compare('>= 1.9.99.15')
-conf.set('HAVE_XI2', have_xi2 ? 1 : false)
-
-# XI2.1 support
-have_xi21 = dep_libxi.version().version_compare('>= 1.4.99.1') and \
-            dep_inputproto.version().version_compare('>= 2.0.99.1')
-conf.set('HAVE_XI21', have_xi21 ? 1 : false)
-
-# XI2.2 support
-have_xi22 = dep_libxi.version().version_compare('>= 1.5.99.1') and \
-            dep_inputproto.version().version_compare('>=  2.1.99.1')
-conf.set('HAVE_XI22', have_xi22 ? 1 : false)
 
 config_h = configure_file(output: 'config.h', configuration: conf)
 add_project_arguments('-DHAVE_CONFIG_H', language: ['c'])
@@ -70,25 +55,20 @@ xinput_sources = [
   config_h,
   'src/buttonmap.c',
   'src/feedback.c',
+  'src/hierarchy.c',
   'src/list.c',
+  'src/setcp.c',
   'src/setint.c',
   'src/setmode.c',
   'src/setptr.c',
   'src/state.c',
   'src/property.c',
   'src/test.c',
+  'src/test_xi2.c',
+  'src/transform.c',
   'src/xinput.c',
   'src/xinput.h',
 ]
-
-if have_xi2
-  xinput_sources += [
-    'src/hierarchy.c',
-    'src/setcp.c',
-    'src/test_xi2.c',
-    'src/transform.c'
-  ]
-endif
 
 executable(
   'xinput',
