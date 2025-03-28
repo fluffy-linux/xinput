@@ -33,6 +33,7 @@ static int           key_press_type = INVALID_EVENT_TYPE;
 static int           key_release_type = INVALID_EVENT_TYPE;
 static int           proximity_in_type = INVALID_EVENT_TYPE;
 static int           proximity_out_type = INVALID_EVENT_TYPE;
+static int           device_presence_type = INVALID_EVENT_TYPE;
 
 static int
 register_events(Display		*dpy,
@@ -57,6 +58,8 @@ register_events(Display		*dpy,
 	fprintf(stderr, "unable to open device '%s'\n", dev_name);
 	return 0;
     }
+
+    DevicePresence(dpy, device_presence_type, event_list[number]); number++;
 
     if (device->num_classes > 0) {
 	for (ip = device->classes, i=0; i<info->num_classes; ip++, i++) {
@@ -148,8 +151,10 @@ print_events(Display	*dpy)
 		printf("a[%d]=%d ", prox->first_axis + loop, prox->axis_data[loop]);
 	    }
 	    printf("\n");
-	}
-	else {
+	} else if (Event.type == device_presence_type) {
+	    XDevicePresenceNotifyEvent *p = (XDevicePresenceNotifyEvent*) &Event;
+	    printf("presence id %ld devchange %d control %ld", p->deviceid, p->devchange, p->control);
+	} else {
 	    printf("what's that %d\n", Event.type);
 	}
     }
