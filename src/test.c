@@ -35,8 +35,29 @@ static int           proximity_in_type = INVALID_EVENT_TYPE;
 static int           proximity_out_type = INVALID_EVENT_TYPE;
 static int           device_presence_type = INVALID_EVENT_TYPE;
 
+static Window create_win(Display *dpy)
+{
+    XEvent event;
+    Window win = XCreateSimpleWindow(dpy, DefaultRootWindow(dpy), 0, 0, 200,
+				     200, 0, 0, WhitePixel(dpy, 0));
+    Window subwindow = XCreateSimpleWindow(dpy, win, 50, 50, 50, 50, 0, 0,
+					   BlackPixel(dpy, 0));
+
+    XMapWindow(dpy, subwindow);
+    XSelectInput(dpy, win, ExposureMask);
+    XMapWindow(dpy, win);
+    XFlush(dpy);
+
+    XMaskEvent(dpy, ExposureMask, &event);
+    XSelectInput(dpy, win, 0);
+    XSync(dpy, False);
+
+    return win;
+}
+
 static int
 register_events(Display		*dpy,
+		Window		win,
 		XDeviceInfo	*info,
 		char		*dev_name,
 		Bool		handle_proximity)
@@ -45,12 +66,7 @@ register_events(Display		*dpy,
     XEventClass		event_list[7];
     int			i;
     XDevice		*device;
-    Window		root_win;
-    unsigned long	screen;
     XInputClassInfo	*ip;
-
-    screen = DefaultScreen(dpy);
-    root_win = RootWindow(dpy, screen);
 
     device = XOpenDevice(dpy, info->id);
 
@@ -88,7 +104,7 @@ register_events(Display		*dpy,
 	    }
 	}
 
-	if (XSelectExtensionEvent(dpy, root_win, event_list, number)) {
+	if (XSelectExtensionEvent(dpy, win, event_list, number)) {
 	    fprintf(stderr, "error selecting extended events\n");
 	    return 0;
 	}
@@ -106,7 +122,9 @@ print_events(Display	*dpy)
     while(1) {
 	XNextEvent(dpy, &Event);
 
-	if (Event.type == motion_type) {
+	if (Event.type == Expose) {
+	    /* noop */
+	} else if (Event.type == motion_type) {
 	    int	loop;
 	    XDeviceMotionEvent *motion = (XDeviceMotionEvent *) &Event;
 
@@ -170,10 +188,13 @@ test(Display	*display,
     XDeviceInfo		*info;
     int			 idx;
     Bool		 handle_proximity = False;
+    Bool		 use_window = False;
 
     for (idx = 0; idx < argc; idx++) {
 	if (strcmp("-proximity", argv[idx]) == 0) {
 	    handle_proximity = True;
+	} else if (strcmp("-window", argv[idx]) == 0) {
+	    use_window = True;
 	} else if (argv[idx][0] == '-') {
 	    fprintf(stderr, "usage: xinput %s %s\n", name, desc);
 	    return EXIT_FAILURE;
@@ -192,7 +213,9 @@ test(Display	*display,
 	fprintf(stderr, "unable to find device '%s'\n", argv[idx]);
 	return EXIT_FAILURE;
     } else {
-	if (register_events(display, info, argv[idx], handle_proximity)) {
+	Window win = use_window ? create_win(display) : RootWindow(display, DefaultScreen(display));
+
+	if (register_events(display, win, info, argv[idx], handle_proximity)) {
 	    print_events(display);
 	}
 	else {

@@ -76,7 +76,7 @@ static entry drivers[] =
      query_state
     },
     {"test",
-     "[-proximity] <device name>",
+     "[-proximity] [-window] <device name>",
      test
     },
     { "create-master",

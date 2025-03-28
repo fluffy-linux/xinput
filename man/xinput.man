@@ -91,10 +91,12 @@ Prints to standard out when property changes occur.
 .B delete\-prop \fIdevice\fP \fIproperty\fP
 Delete the property from the device.
 .TP 8
-.B test [\-proximity] \fIdevice\fP
+.B test [\-proximity] [\-window] \fIdevice\fP
 Register all extended events from \fIdevice\fP and enter an endless
 loop displaying events received.
 If \-proximity is given, ProximityIn and ProximityOut are registered.
+If \-window is given, a window is created that registers for the events,
+otherwise events on the root window are shown.
 .TP 8
 .B test\-xi2 [\-\-root] [\fIdevice\fP]
 Register for a number of XI2 events and display them.
