@@ -168,36 +168,36 @@ test(Display	*display,
      char	*desc)
 {
     XDeviceInfo		*info;
+    int			 idx;
+    Bool		 handle_proximity = False;
 
-    if (argc != 1 && argc != 2) {
-	fprintf(stderr, "usage: xinput %s %s\n", name, desc);
-	return EXIT_FAILURE;
-    } else {
-	Bool	handle_proximity = False;
-	int	idx = 0;
-
-	if (argc == 2) {
-	    if (strcmp("-proximity", argv[0]) != 0) {
-		fprintf(stderr, "usage: xinput %s %s\n", name, desc);
-		return EXIT_FAILURE;
-	    }
-	    handle_proximity = 1;
-	    idx = 1;
-	}
-
-	info = find_device_info(display, argv[idx], True);
-
-	if (!info) {
-	    fprintf(stderr, "unable to find device '%s'\n", argv[idx]);
+    for (idx = 0; idx < argc; idx++) {
+	if (strcmp("-proximity", argv[idx]) == 0) {
+	    handle_proximity = True;
+	} else if (argv[idx][0] == '-') {
+	    fprintf(stderr, "usage: xinput %s %s\n", name, desc);
 	    return EXIT_FAILURE;
 	} else {
-	    if (register_events(display, info, argv[idx], handle_proximity)) {
-		print_events(display);
-	    }
-	    else {
-		fprintf(stderr, "no event registered...\n");
-		return EXIT_FAILURE;
-	    }
+	    break;
+	}
+    }
+
+    if (idx == argc) {
+	fprintf(stderr, "usage: xinput %s %s\n", name, desc);
+	return EXIT_FAILURE;
+    }
+    info = find_device_info(display, argv[idx], True);
+
+    if (!info) {
+	fprintf(stderr, "unable to find device '%s'\n", argv[idx]);
+	return EXIT_FAILURE;
+    } else {
+	if (register_events(display, info, argv[idx], handle_proximity)) {
+	    print_events(display);
+	}
+	else {
+	    fprintf(stderr, "no event registered...\n");
+	    return EXIT_FAILURE;
 	}
     }
     return EXIT_FAILURE;
