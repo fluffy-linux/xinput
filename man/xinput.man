@@ -31,6 +31,17 @@ Note that the order the devices are listed is undefined.
 If \fB\-\-id\-only\fP is provided, the output is limited to the device IDs.
 One device ID is listed per line.
 Note that the order the devices are listed is undefined.
+.PP
+On servers that support X Input 2, the
+.B list
+command uses the X Input 2 protocol. Use the
+.B list\-xi1
+command to view the X Input 1 information instead.
+.TP 8
+.B list\-xi1 [\-\-short || \-\-long || \-\-name\-only || \-\-id\-only] [\fIdevice\fP]
+Like
+.B list
+but always uses the X Input 1 protocol to query device information.
 .TP 8
 .B get\-feedbacks \fIdevice\fP
 Display the feedbacks of \fIdevice\fP.

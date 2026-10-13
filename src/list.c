@@ -398,4 +398,51 @@ list(Display	*display,
     }
 }
 
+int
+list_xi1_cmd(Display	*display,
+	     int	argc,
+	     char	*argv[],
+	     char	*name,
+	     char	*desc)
+{
+    enum print_format format = FORMAT_NONE;
+    int arg_dev = 1;
+
+    if (argc >= 1)
+    {
+        if (strcmp(argv[0], "--short") == 0)
+            format = FORMAT_SHORT;
+        else if (strcmp(argv[0], "--long") == 0)
+            format = FORMAT_LONG;
+        else if (strcmp(argv[0], "--name-only") == 0)
+            format = FORMAT_NAME;
+        else if (strcmp(argv[0], "--id-only") == 0)
+            format = FORMAT_ID;
+        else
+            arg_dev--;
+    }
+
+    if (argc > arg_dev)
+    {
+        XDeviceInfo *info;
+
+        if (format == FORMAT_NONE)
+            format = FORMAT_LONG;
+
+        info = find_device_info(display, argv[arg_dev], False);
+
+        if (!info) {
+            fprintf(stderr, "unable to find device %s\n", argv[arg_dev]);
+            return EXIT_FAILURE;
+        } else {
+            print_info(display, info, format);
+            return EXIT_SUCCESS;
+        }
+    } else {
+        if (format == FORMAT_NONE)
+            format = FORMAT_SHORT;
+        return list_xi1(display, format);
+    }
+}
+
 /* end of list.c */

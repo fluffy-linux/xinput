@@ -71,6 +71,10 @@ static entry drivers[] =
      "[--short || --long || --name-only || --id-only] [<device name>...]",
      list
     },
+    {"list-xi1",
+     "[--short || --long || --name-only || --id-only] [<device name>...]",
+     list_xi1_cmd
+    },
     {"query-state",
      "<device name>",
      query_state

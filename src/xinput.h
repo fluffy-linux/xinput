@@ -52,6 +52,7 @@ int set_pointer( Display* display, int argc, char *argv[], char *prog_name, char
 
 int set_mode( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
 int list( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
+int list_xi1_cmd( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
 int test( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
 int version( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
 int set_integer_feedback( Display* display, int argc, char *argv[], char *prog_name, char *prog_desc);
